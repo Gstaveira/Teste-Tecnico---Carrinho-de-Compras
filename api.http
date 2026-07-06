@@ -1,0 +1,49 @@
+### Variáveis
+@baseUrl = http://localhost:8000/api
+@carrinhoId = 1
+@produtoId = 1
+
+### 1. Listar Produtos do Catálogo
+GET {{baseUrl}}/produtos
+Accept: application/json
+
+### 2. Criar um novo carrinho vazio
+POST {{baseUrl}}/carrinho
+Accept: application/json
+
+### 3. Consultar carrinho específico
+GET {{baseUrl}}/carrinho/{{carrinhoId}}
+Accept: application/json
+
+### 4. Adicionar item ao carrinho
+POST {{baseUrl}}/carrinho/{{carrinhoId}}/itens
+Content-Type: application/json
+
+{
+  "produtoId": {{produtoId}},
+  "quantidade": 2
+}
+
+### 5. Alterar quantidade de um item (PUT)
+PUT {{baseUrl}}/carrinho/{{carrinhoId}}/itens/{{produtoId}}?quantidade=5
+Accept: application/json
+
+### 6. Aplicar Cupom de Desconto (10OFF ou 15OFF)
+POST {{baseUrl}}/carrinho/{{carrinhoId}}/cupom
+Content-Type: application/json
+
+{
+  "codigoCupom": "15OFF"
+}
+
+### 7. Remover Cupom de Desconto
+DELETE {{baseUrl}}/carrinho/{{carrinhoId}}/cupom
+Accept: application/json
+
+### 8. Remover item do carrinho
+DELETE {{baseUrl}}/carrinho/{{carrinhoId}}/itens/{{produtoId}}
+Accept: application/json
+
+### 9. Finalizar Compra (Checkout)
+POST {{baseUrl}}/carrinho/{{carrinhoId}}/checkout
+Accept: application/json
