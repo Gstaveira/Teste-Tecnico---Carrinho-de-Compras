@@ -39,13 +39,19 @@ cd carrinho-front
 npm install
 npm run dev
 ```
-Acesse a aplicação no link fornecido no terminal (geralmente `http://localhost:5173`).
+Acesse a aplicação no link fornecido no terminal (`http://localhost:5173`).
+
+### 4. Testes Alternativos (Arquivo .http)
+Para testar os endpoints diretamente pelo VSCode, sem a necessidade de abrir o Postman ou a interface do navegador:
+1. Instale a extensão **REST Client** no VSCode.
+2. Abra o arquivo `api.http` localizado dentro da pasta `carrinho-python`.
+3. Clique no botão `Send Request` que aparecerá automaticamente acima de cada requisição para visualizar o retorno da API em tempo real.
 
 ---
 
 ## Decisões de Design e Premissas Assumidas
 
-Para garantir um código escalável e pronto para produção, as seguintes premissas e padrões arquiteturais foram adotados:
+As seguintes premissas e padrões arquiteturais foram adotados:
 
 1. **Separação de Camadas (SOLID):** A regra de negócio foi totalmente extraída dos controladores da API. 
    * `main.py`: Apenas roteamento e exposição dos endpoints.
@@ -56,5 +62,5 @@ Para garantir um código escalável e pronto para produção, as seguintes premi
 3. **Regras de Cupons:** 
    * Assumiu-se que a aplicação de um novo cupom substitui o anterior automaticamente.
    * Foi criada uma rota extra (`DELETE /cupom`) para permitir que o usuário desista de usar o cupom antes de fechar a compra, recalculando o total dinamicamente.
-4. **Proteção de Estado (Checkout):** O sistema utiliza uma trava rígida baseada em status. Carrinhos marcados como "Finalizado" bloqueiam qualquer requisição de alteração via API (HTTP 400), garantindo consistência transacional.
-5. **Containerização do Banco:** O uso do PostgreSQL em Docker via `docker-compose` foi escolhido para eliminar atritos na avaliação do código, padronizando portas e credenciais.
+4. **Proteção de Estado (Checkout):** O sistema utiliza uma trava baseada em status. Carrinhos marcados como "Finalizado" bloqueiam qualquer requisição de alteração via API (HTTP 400).
+5. **Containerização do Banco:** O uso do PostgreSQL em Docker via `docker-compose` foi escolhido para minimizar problemas na avaliação do código.
