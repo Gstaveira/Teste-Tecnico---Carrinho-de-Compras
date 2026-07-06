@@ -1,0 +1,12 @@
+[
+  { "id": 1, "descricaoProduto": "Teclado Mecânico", "quantidadeEstoque": 50, "precoLiquido": 250.00 },
+  { "id": 2, "descricaoProduto": "Mouse Gamer", "quantidadeEstoque": 30, "precoLiquido": 120.00 },
+  { "id": 3, "descricaoProduto": "Monitor 24 Pol", "quantidadeEstoque": 15, "precoLiquido": 850.00 },
+  { "id": 4, "descricaoProduto": "Cadeira de Escritório", "quantidadeEstoque": 10, "precoLiquido": 600.00 },
+  { "id": 5, "descricaoProduto": "Headset Bluetooth", "quantidadeEstoque": 25, "precoLiquido": 300.00 },
+  { "id": 6, "descricaoProduto": "Webcam Full HD", "quantidadeEstoque": 40, "precoLiquido": 180.00 },
+  { "id": 7, "descricaoProduto": "Microfone Condensador", "quantidadeEstoque": 20, "precoLiquido": 450.00 },
+  { "id": 8, "descricaoProduto": "Mousepad Grande", "quantidadeEstoque": 100, "precoLiquido": 50.00 },
+  { "id": 9, "descricaoProduto": "SSD 1TB", "quantidadeEstoque": 60, "precoLiquido": 350.00 },
+  { "id": 10, "descricaoProduto": "Memória RAM 16GB", "quantidadeEstoque": 45, "precoLiquido": 280.00 }
+]
